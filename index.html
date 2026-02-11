@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>具身智能基础模型 | Embodied Foundation Model</title>
+  <meta name="description" content="融合三维生成与空间理解、长时规划与动作生成的可泛化具身基础模型" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-icon">🤖</div>
+        <span>EmbodiedFM</span>
+      </a>
+      <ul id="nav-links">
+        <li><a href="#overview" data-i18n="nav_overview">项目概览</a></li>
+        <li><a href="#subprojects" data-i18n="nav_subprojects">子课题</a></li>
+        <li><a href="#methodology" data-i18n="nav_methodology">技术方案</a></li>
+        <li><a href="#demos" data-i18n="nav_demos">演示</a></li>
+        <li><a href="#team" data-i18n="nav_team">团队</a></li>
+        <li><a href="#publications" data-i18n="nav_publications">论文</a></li>
+        <li>
+          <button class="lang-btn" data-i18n="lang_switch" onclick="toggleLanguage()">EN</button>
+        </li>
+      </ul>
+      <div id="menu-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section id="hero">
+    <div class="hero-bg">
+      <canvas id="particle-canvas"></canvas>
+      <div class="hero-gradient"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge" data-i18n="hero_badge">具身智能基础模型</div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_line1">融合三维生成与空间理解</span><br />
+        <span data-i18n="hero_title_line2">长时规划与动作生成的</span><br />
+        <span class="highlight" data-i18n="hero_title_line3">可泛化具身基础模型</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero_subtitle">
+        打造集 3D 空间认知、长时技能规划、通用动作生成于一体的下一代具身智能基础模型系统
+      </p>
+      <div class="hero-buttons">
+        <a href="#publications" class="btn btn-primary">
+          <span>📄</span> <span data-i18n="hero_btn_paper">阅读论文</span>
+        </a>
+        <a href="https://github.com/" target="_blank" class="btn btn-outline">
+          <span>💻</span> <span data-i18n="hero_btn_code">开源代码</span>
+        </a>
+        <a href="#demos" class="btn btn-outline">
+          <span>🎬</span> <span data-i18n="hero_btn_demo">在线演示</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OVERVIEW
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="overview" class="section">
+    <div class="container">
+      <div class="overview-grid">
+        <!-- 文字侧 -->
+        <div class="overview-text animate-on-scroll">
+          <div class="section-label" data-i18n="overview_label">PROJECT OVERVIEW</div>
+          <h2 class="section-title" data-i18n="overview_title">项目概览</h2>
+          <p class="section-desc" data-i18n="overview_desc">
+            本项目致力于打造融合<strong>三维生成与空间理解</strong>、<strong>长时规划与动作生成</strong>为一体的可泛化具身基础模型。我们提出了一套统一的技术框架，从空间认知、技能规划到动作执行形成完整闭环，使机器人能够在开放世界中理解三维场景、做出长时序决策、并高效执行多样化操纵任务。
+          </p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" data-i18n="overview_stat1_num">3</div>
+              <div class="stat-label" data-i18n="overview_stat1_label">核心子课题</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-i18n="overview_stat2_num">Unified</div>
+              <div class="stat-label" data-i18n="overview_stat2_label">统一基础模型架构</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-i18n="overview_stat3_num">Open</div>
+              <div class="stat-label" data-i18n="overview_stat3_label">开放世界泛化</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-i18n="overview_stat4_num">E2E</div>
+              <div class="stat-label" data-i18n="overview_stat4_label">端到端训练</div>
+            </div>
+          </div>
+        </div>
+        <!-- 图片侧 -->
+        <div class="overview-visual animate-on-scroll">
+          <div class="arch-placeholder" id="overview-image-slot">
+            <!-- ★ 替换指南：将下方占位替换为实际架构图 ★
+                 <img src="assets/images/overview-architecture.png" alt="Architecture Overview" />
+            -->
+            <div class="placeholder-icon">🏗️</div>
+            <div class="placeholder-text" data-i18n="demo_placeholder">
+              架构总览图占位 — 请替换为实际架构图<br/>
+              建议尺寸: 800×500px, PNG/SVG 格式
+            </div>
+          </div>
+          <p class="fig-caption" data-i18n="overview_fig_caption">
+            图: 系统架构总览 — 从三维空间理解到长时任务规划，再到通用动作生成的端到端闭环
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SUBPROJECTS
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="subprojects" class="section">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <div class="section-label" data-i18n="subprojects_label">SUBPROJECTS</div>
+        <h2 class="section-title" data-i18n="subprojects_title">三大核心子课题</h2>
+        <p class="section-desc" data-i18n="subprojects_desc">
+          围绕具身基础模型的三大关键能力展开攻坚，形成有机互补的技术闭环
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="sub-tabs animate-on-scroll">
+        <button class="sub-tab active" data-target="panel-3duwa">
+          <span data-i18n="sub1_tag">子课题一</span>: 3D-UWA
+        </button>
+        <button class="sub-tab" data-target="panel-lste">
+          <span data-i18n="sub2_tag">子课题二</span>: LSTE-VLA
+        </button>
+        <button class="sub-tab" data-target="panel-pytrans">
+          <span data-i18n="sub3_tag">子课题三</span>: PyTrans-VLA
+        </button>
+      </div>
+
+      <!-- Panel 1: 3D-UWA -->
+      <div class="sub-panel active" id="panel-3duwa">
+        <div class="sub-header">
+          <div class="sub-name" data-i18n="sub1_name">3D-UWA</div>
+          <h3 class="sub-title" data-i18n="sub1_title">基于多任务空间认知协同的具身可泛化操纵研究</h3>
+          <p class="sub-desc" data-i18n="sub1_desc">
+            研究如何让机器人具备对三维世界的深度空间认知能力，包括 3D 场景生成、语义分割、空间关系推理与多任务协同学习，赋能机器人在未知环境中实现零样本泛化操纵。
+          </p>
+        </div>
+        <div class="sub-features">
+          <div class="feature-card">
+            <div class="feature-icon">🧊</div>
+            <h4 data-i18n="sub1_f1_title">3D 场景生成</h4>
+            <p data-i18n="sub1_f1_desc">基于多模态先验的高保真三维场景与物体生成</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h4 data-i18n="sub1_f2_title">空间认知理解</h4>
+            <p data-i18n="sub1_f2_desc">几何-语义联合的三维空间关系推理</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🦾</div>
+            <h4 data-i18n="sub1_f3_title">可泛化操纵</h4>
+            <p data-i18n="sub1_f3_desc">跨场景、跨物体的零样本操纵策略迁移</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: LSTE-VLA -->
+      <div class="sub-panel" id="panel-lste">
+        <div class="sub-header">
+          <div class="sub-name" data-i18n="sub2_name">LSTE-VLA</div>
+          <h3 class="sub-title" data-i18n="sub2_title">面向具身长时任务的高效技能库与记忆检索方法研究</h3>
+          <p class="sub-desc" data-i18n="sub2_desc">
+            聚焦长时序复杂任务的规划与执行，构建层次化技能库与高效记忆检索机制，使机器人能够分解长程任务、灵活调用已有技能，并基于历史经验进行在线推理与路径优化。
+          </p>
+        </div>
+        <div class="sub-features">
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h4 data-i18n="sub2_f1_title">层次化技能库</h4>
+            <p data-i18n="sub2_f1_desc">可扩展的多粒度技能表示与检索架构</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h4 data-i18n="sub2_f2_title">长时记忆检索</h4>
+            <p data-i18n="sub2_f2_desc">基于 Episode Memory 的高效经验检索方法</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🗂️</div>
+            <h4 data-i18n="sub2_f3_title">任务分解与规划</h4>
+            <p data-i18n="sub2_f3_desc">将开放指令分解为可执行子任务序列</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: PyTrans-VLA -->
+      <div class="sub-panel" id="panel-pytrans">
+        <div class="sub-header">
+          <div class="sub-name" data-i18n="sub3_name">PyTrans-VLA</div>
+          <h3 class="sub-title" data-i18n="sub3_title">协同统一动作空间与多样数据优势的具身通用操纵研究</h3>
+          <p class="sub-desc" data-i18n="sub3_desc">
+            探索如何构建统一的动作表示空间，融合来自不同机器人形态和传感器配置的多源异构数据，实现跨平台、跨形态的通用操纵能力，并通过大规模预训练释放数据多样性优势。
+          </p>
+        </div>
+        <div class="sub-features">
+          <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h4 data-i18n="sub3_f1_title">统一动作空间</h4>
+            <p data-i18n="sub3_f1_desc">跨机器人形态的通用动作表示与编码</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔗</div>
+            <h4 data-i18n="sub3_f2_title">多源数据融合</h4>
+            <p data-i18n="sub3_f2_desc">融合异构传感器与多平台采集数据</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌍</div>
+            <h4 data-i18n="sub3_f3_title">通用操纵策略</h4>
+            <p data-i18n="sub3_f3_desc">大规模预训练驱动的跨场景泛化执行</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       METHODOLOGY
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="methodology" class="section">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <div class="section-label" data-i18n="methodology_label">METHODOLOGY</div>
+        <h2 class="section-title" data-i18n="methodology_title">统一技术框架</h2>
+        <p class="section-desc" data-i18n="methodology_desc">
+          三个子课题在统一的基础模型架构下协同工作，形成「感知→规划→执行」的完整技术链路
+        </p>
+      </div>
+
+      <div class="method-arch animate-on-scroll">
+        <h3 data-i18n="method_arch_title">整体架构</h3>
+        <p data-i18n="method_arch_desc">
+          基于大规模视觉-语言-动作（VLA）预训练范式，构建统一的基础模型骨干网络。采用 Transformer 架构，将三维视觉 token、语言 token 与动作 token 纳入同一序列空间，实现多模态信息的深度交互与联合推理。
+        </p>
+      </div>
+
+      <!-- 三层 Pipeline -->
+      <div class="method-pipeline animate-on-scroll">
+        <div class="method-card">
+          <span class="method-card-tag" data-i18n="method_card1_tag">3D-UWA</span>
+          <h4 data-i18n="method_card1_title">三维空间感知层</h4>
+          <p data-i18n="method_card1_desc">
+            融合 3D 生成与空间理解，输出结构化空间表征，为下游规划提供丰富的三维语义先验。
+          </p>
+        </div>
+        <div class="method-card">
+          <span class="method-card-tag" data-i18n="method_card2_tag">LSTE-VLA</span>
+          <h4 data-i18n="method_card2_title">长时技能规划层</h4>
+          <p data-i18n="method_card2_desc">
+            基于层次化技能库与记忆检索，将复杂长时任务分解为有序的子技能调用序列。
+          </p>
+        </div>
+        <div class="method-card">
+          <span class="method-card-tag" data-i18n="method_card3_tag">PyTrans-VLA</span>
+          <h4 data-i18n="method_card3_title">通用动作执行层</h4>
+          <p data-i18n="method_card3_desc">
+            统一动作空间编码与多源数据优势，生成精确、平滑的机器人动作轨迹。
+          </p>
+        </div>
+      </div>
+
+      <!-- 框架图占位 -->
+      <div class="arch-placeholder animate-on-scroll" id="method-image-slot">
+        <!-- ★ 替换指南：将下方占位替换为实际框架图 ★
+             <img src="assets/images/framework.png" alt="Unified VLA Framework" />
+        -->
+        <div class="placeholder-icon">📐</div>
+        <div class="placeholder-text">
+          统一 VLA 框架图占位 — 请替换为实际技术框架图<br/>
+          建议尺寸: 1100×500px, PNG/SVG 格式
+        </div>
+      </div>
+      <p class="fig-caption" data-i18n="method_fig_caption">
+        图: 统一 VLA 基础模型技术框架 — 感知·规划·执行三层协同
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DEMOS
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="demos" class="section">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <div class="section-label" data-i18n="demos_label">DEMONSTRATIONS</div>
+        <h2 class="section-title" data-i18n="demos_title">演示视频</h2>
+        <p class="section-desc" data-i18n="demos_desc">
+          展示基础模型在多种场景和任务下的实际部署效果
+        </p>
+      </div>
+
+      <div class="demos-grid animate-on-scroll">
+        <!-- Demo 1 -->
+        <div class="demo-card">
+          <div class="demo-visual">
+            <!-- ★ 替换指南：放入视频或GIF ★
+                 <video src="assets/videos/demo1.mp4" autoplay loop muted playsinline></video>
+                 或
+                 <img src="assets/images/demo1.gif" alt="Demo 1" />
+            -->
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="demo-info">
+            <h4 data-i18n="demo1_title">3D 空间理解与操纵</h4>
+            <p data-i18n="demo1_desc">机器人理解三维场景布局并完成复杂拾放任务</p>
+          </div>
+        </div>
+
+        <!-- Demo 2 -->
+        <div class="demo-card">
+          <div class="demo-visual">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="demo-info">
+            <h4 data-i18n="demo2_title">长时任务规划与执行</h4>
+            <p data-i18n="demo2_desc">面对复杂指令，模型自动分解并顺序执行子任务</p>
+          </div>
+        </div>
+
+        <!-- Demo 3 -->
+        <div class="demo-card">
+          <div class="demo-visual">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="demo-info">
+            <h4 data-i18n="demo3_title">跨平台通用操纵</h4>
+            <p data-i18n="demo3_desc">同一模型驱动不同机械臂完成抓取、装配等任务</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TEAM
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="team" class="section">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <div class="section-label" data-i18n="team_label">TEAM</div>
+        <h2 class="section-title" data-i18n="team_title">研究团队</h2>
+        <p class="section-desc" data-i18n="team_desc">
+          跨学科研究团队，专注具身智能、计算机视觉与机器人学
+        </p>
+      </div>
+
+      <div class="team-grid animate-on-scroll">
+        <!-- Member 1 -->
+        <div class="team-card">
+          <div class="team-avatar">
+            <!-- ★ 替换指南：换为真实头像 <img src="assets/images/team/member1.jpg" alt="" /> -->
+            张
+          </div>
+          <div class="team-name" data-i18n="team_name1">张三</div>
+          <div class="team-role" data-i18n="team_member_role_pi">项目负责人</div>
+          <div class="team-aff" data-i18n="team_aff1">XX大学 计算机学院</div>
+        </div>
+        <!-- Member 2 -->
+        <div class="team-card">
+          <div class="team-avatar">李</div>
+          <div class="team-name" data-i18n="team_name2">李四</div>
+          <div class="team-role" data-i18n="team_member_role_colead">子课题负责人</div>
+          <div class="team-aff" data-i18n="team_aff2">XX大学 人工智能学院</div>
+        </div>
+        <!-- Member 3 -->
+        <div class="team-card">
+          <div class="team-avatar">王</div>
+          <div class="team-name" data-i18n="team_name3">王五</div>
+          <div class="team-role" data-i18n="team_member_role_colead">子课题负责人</div>
+          <div class="team-aff" data-i18n="team_aff3">XX大学 计算机学院</div>
+        </div>
+        <!-- Member 4 -->
+        <div class="team-card">
+          <div class="team-avatar">赵</div>
+          <div class="team-name" data-i18n="team_name4">赵六</div>
+          <div class="team-role" data-i18n="team_member_role_phd">博士研究生</div>
+          <div class="team-aff" data-i18n="team_aff4">XX大学 自动化学院</div>
+        </div>
+        <!-- Member 5 -->
+        <div class="team-card">
+          <div class="team-avatar">钱</div>
+          <div class="team-name" data-i18n="team_name5">钱七</div>
+          <div class="team-role" data-i18n="team_member_role_phd">博士研究生</div>
+          <div class="team-aff" data-i18n="team_aff5">XX大学 计算机学院</div>
+        </div>
+        <!-- Member 6 -->
+        <div class="team-card">
+          <div class="team-avatar">孙</div>
+          <div class="team-name" data-i18n="team_name6">孙八</div>
+          <div class="team-role" data-i18n="team_member_role_master">硕士研究生</div>
+          <div class="team-aff" data-i18n="team_aff6">XX大学 计算机学院</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PUBLICATIONS
+       ============================================================ -->
+  <div class="glow-divider"></div>
+  <section id="publications" class="section">
+    <div class="container">
+      <div class="animate-on-scroll">
+        <div class="section-label" data-i18n="publications_label">PUBLICATIONS</div>
+        <h2 class="section-title" data-i18n="publications_title">论文发表</h2>
+        <p class="section-desc" data-i18n="publications_desc">
+          项目相关的学术论文及引用信息
+        </p>
+      </div>
+
+      <div class="pub-card animate-on-scroll">
+        <h4 data-i18n="pub1_title">
+          EmbodiedFoundation: 融合三维生成与空间理解的可泛化具身基础模型
+        </h4>
+        <div class="pub-venue" data-i18n="pub1_venue">arXiv 2026 (待替换为实际发表信息)</div>
+        <div class="pub-authors" data-i18n="pub1_authors">
+          张三*, 李四*, 王五, 赵六, 钱七, 孙八 (* 共同第一作者)
+        </div>
+        <div class="pub-buttons">
+          <a href="#" class="btn btn-primary btn-sm">
+            <span>📄</span> <span data-i18n="pub_btn_paper">论文</span>
+          </a>
+          <a href="https://github.com/" target="_blank" class="btn btn-outline btn-sm">
+            <span>💻</span> <span data-i18n="pub_btn_code">代码</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- BibTeX -->
+      <div class="bibtex-block animate-on-scroll">
+        <div class="bibtex-header">
+          <span>BibTeX</span>
+          <button id="copy-bibtex">Copy</button>
+        </div>
+        <pre><code id="bibtex-code" data-i18n="bibtex_content">@article{embodiedfoundation2026,
+  title={EmbodiedFoundation: A Generalizable Embodied Foundation Model 
+         Integrating 3D Generation, Spatial Understanding, 
+         Long-Horizon Planning and Action Generation},
+  author={Zhang, San and Li, Si and Wang, Wu and 
+          Zhao, Liu and Qian, Qi and Sun, Ba},
+  journal={arXiv preprint arXiv:26XX.XXXXX},
+  year={2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">
+            <div class="logo-icon">🤖</div>
+            <span>EmbodiedFM</span>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">
+            融合三维生成与空间理解、长时规划与动作生成的可泛化具身基础模型
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col1_title">快速导航</h4>
+          <ul>
+            <li><a href="#overview" data-i18n="nav_overview">项目概览</a></li>
+            <li><a href="#subprojects" data-i18n="nav_subprojects">子课题</a></li>
+            <li><a href="#methodology" data-i18n="nav_methodology">技术方案</a></li>
+            <li><a href="#demos" data-i18n="nav_demos">演示</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer_col2_title">资源链接</h4>
+          <ul>
+            <li><a href="#" data-i18n="footer_link_paper">论文</a></li>
+            <li><a href="https://github.com/" target="_blank" data-i18n="footer_link_code">GitHub</a></li>
+            <li><a href="#" data-i18n="footer_link_data">数据集</a></li>
+            <li><a href="#" data-i18n="footer_link_models">模型权重</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_copyright">© 2026 具身智能基础模型研究团队. All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
